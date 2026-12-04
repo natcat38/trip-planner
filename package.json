@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "test:e2e:prod": "node -e \"process.env.PLAYWRIGHT_BASE_URL='https://trip-planner-cyan-five.vercel.app';process.env.SHARED_TRIP_PATH=process.env.SHARED_TRIP_PATH||'/shared/YzdiQTCwe_2LuWzMswg4YWTNDGEOwcMQ';require('child_process').execFileSync('npx',['playwright','test','e2e/ux-smoke.spec.ts'],{stdio:'inherit',env:process.env,shell:true})\"",
+    "test:e2e:prod": "node -e \"process.env.PLAYWRIGHT_BASE_URL='https://trip-planner-cyan-five.vercel.app';process.env.SHARED_TRIP_PATH=process.env.SHARED_TRIP_PATH||'/shared/KreydBF-JDYtmcQUXXGFg4vPXH34xih9';require('child_process').execFileSync('npx',['playwright','test','e2e/ux-smoke.spec.ts'],{stdio:'inherit',env:process.env,shell:true})\"",
     "db:seed": "tsx prisma/seed.mts",
     "db:size": "tsx scripts/db-size.mts",
     "file-map": "node scripts/gen-file-map.mjs",
@@ -25,14 +25,14 @@
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
-    "@prisma/adapter-pg": "^7.10.0",
-    "@prisma/client": "^7.10.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "mapbox-gl": "^3.30.0",
-    "next": "16.2.11",
+    "next": "16.4.6",
     "next-auth": "^5.0.0-beta.32",
-    "prisma": "^7.10.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "prisma": "^7.10.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -40,13 +40,13 @@
     "@types/node": "^24.13.6",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^9",
-    "eslint-config-next": "16.2.11",
+    "eslint-config-next": "16.4.6",
     "prettier": "^3.9.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.13",
     "typescript": "^5",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.12"
   }
 }
