@@ -14,6 +14,8 @@ Run the milestone loop for the trip-planner repo.
      gated-Actions setup (see docs/adr/0001 and 0002).
    - Call out open decisions explicitly instead of silently picking one for me.
    - Stop here and show me the plan. Do not write code until I approve it.
+   - When I've asked for several milestones in one go, show one combined plan, then
+     run them all after I approve it.
 
 3. IMPLEMENT (after I approve the plan)
    - Work on a branch; changes land via PR with green CI (branch protection on main).
