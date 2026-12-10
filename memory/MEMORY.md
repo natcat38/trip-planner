@@ -11,3 +11,6 @@ Update or delete a stale file instead of adding a second.
 - [No live third-party keys in CI](feedback_ci_env_parity_for_new_test_types.md): test the degraded path.
 - [Check local state first](feedback_stale_local_state_before_test_run.md): a stale dev server or dead Postgres looks like a code bug.
 - [Third-party API shapes](feedback_third_party_api_shapes.md): never write them from memory.
+- [Verify plan claims](feedback_verify_plan_assumptions_before_approval.md): try to falsify them before asking for approval.
+- [Stacked PR recovery](feedback_stacked_pr_squash_merge_recovery.md): squash-merging a base PR closes the one on top.
+- [Opus subagents with large skills](feedback_opus_skill_subagents_stall.md): can stall; ask them to work incrementally.
