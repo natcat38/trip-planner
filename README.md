@@ -103,7 +103,7 @@ flowchart LR
 ## Decisions worth reading
 
 The reasoning lives in [`docs/adr/`](docs/adr/) — see [`docs/adr/README.md`](docs/adr/README.md)
-for the full index of all 19. The ones that shaped the code most:
+for the full index. The ones that shaped the code most:
 
 - **[ADR-0001](docs/adr/0001-deploy-vercel-neon-defer-aws.md) — Vercel + Neon, AWS deferred.**
   The original scope assumed ECS Fargate + RDS at ~$40–70/month. Against a $0/month
@@ -175,8 +175,10 @@ relevant RFC/format spec.
 
 The quality gate in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `tsc --noEmit`,
 ESLint, a Prettier check, a generated-file-map check (`FILE-MAP.md`, regenerated from each
-directory's TSDoc `@packageDocumentation` block), `prisma migrate deploy`, the Vitest suite,
-and Playwright end-to-end tests. Deployment is a separate job gated behind it.
+directory's TSDoc `@packageDocumentation` block), a docs check (paths and helper names in the
+glossary and tech scope must exist), a check that `@types/node` matches the Node version in
+`engines`, `prisma migrate deploy`, a check that the schema matches the migrations, the Vitest
+suite, and Playwright end-to-end tests. Deployment is a separate job gated behind it.
 [`.github/workflows/okf.yml`](.github/workflows/okf.yml) separately validates the
 `knowledge/` bundle against the house documentation standard.
 
@@ -202,7 +204,11 @@ npm run db:seed
 
 To run the app natively against the same database, use `npm run dev` instead of the `app`
 service. Other scripts: `npm run test`, `npm run test:e2e`, `npm run lint`, `npm run format`,
-`npm run db:size` (a manual Postgres-size trend check against Neon's free-tier cap).
+`npm run db:size` (a manual Postgres-size trend check against Neon's free-tier cap), and
+`npm run verify` (every CI check that needs no database or browser).
+
+`npm install` also points git at `.githooks/`: commits on `main` are refused and `npm run verify`
+runs before each push. `--no-verify` skips either one once.
 
 Auth needs real OAuth credentials — sign-in will not work with an empty `.env`. `.env.example`
 lists every required variable and which ones are safe to expose to the browser. The AI layer

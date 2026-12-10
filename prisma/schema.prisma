@@ -1,8 +1,9 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 //
-// Models per Tech Scope §2.1, plus updatedAt on every mutable model per ADR-0003
-// (optimistic locking) and cascade deletes Trip -> Day -> Activity / Trip -> Expense.
+// Money in minor units and updatedAt on every mutable model (Tech Scope §2.1,
+// ADR-0003 optimistic locking). Cascade deletes Trip -> Day -> Activity and
+// Trip -> Expense.
 
 generator client {
   provider     = "prisma-client"
@@ -249,9 +250,8 @@ model Attachment {
   // exceed that no matter what this schema permits.
   //
   // Deliberately NOT exposed on /shared/[token]: a booking confirmation is
-  // exactly the sort of thing that must not be world-readable. Per CLAUDE.md
-  // that boundary is decided here and in src/server/sharing.ts, never at the
-  // component layer.
+  // exactly the sort of thing that must not be world-readable. That boundary
+  // is decided here and in src/server/sharing.ts, never at the component layer.
   id         String   @id @default(cuid())
   tripId     String
   filename   String

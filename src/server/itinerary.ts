@@ -162,7 +162,9 @@ async function resolveActivityData(
     lng = input.lng;
   } else if (placeName !== (existing?.placeName ?? null)) {
     // Destination-biased lookup first, same failure mode and fix as
-    // savePlaceFromPage in src/server/extensionApi.ts.
+    // savePlaceFromPage in src/server/extensionApi.ts. Known limit: for a spot
+    // far from that destination Mapbox can return a wrong match instead of
+    // nothing, so the plain-name fallback never runs.
     const result = placeName
       ? ((destination ? await geocode(`${placeName}, ${destination}`) : null) ??
         (await geocode(placeName)))

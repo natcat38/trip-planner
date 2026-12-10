@@ -53,7 +53,7 @@ and is excluded as a whole subtree so a future `/settings/<anything>` inherits t
 
 ### 5. Cached pages are dropped when the session ends
 Cached trip pages are readable by whoever next uses the browser profile — like history, but they
-would survive a sign-out. **The app currently has no sign-out control anywhere**, so there is no
+would survive a sign-out. **The app had no sign-out control at the time**, so there was no
 button to hang cleanup on. The worker instead clears every cache when a navigation to a
 proxy-guarded route comes back a redirect, which is what `src/proxy.ts` does once a session is gone.
 
@@ -76,8 +76,9 @@ response shape so the mistake can't come back.
 Scoping matters in the other direction too: a redirect on an unguarded route means something else
 entirely and must not wipe someone's offline itinerary as a side effect.
 
-Adding a sign-out control later should still call `caches.delete` directly — this only fires on the
-*next* navigation.
+**Update:** there is now a sign-out control (`src/components/SignOutButton.tsx`). It asks the
+worker to clear its caches before signing out, because the check above only fires on the *next*
+navigation; that check remains the backstop for sessions that end any other way.
 
 ### 6. The shipped worker is the tested worker
 `public/sw.js` is served verbatim and is not bundled, so it cannot be imported by the test suite.

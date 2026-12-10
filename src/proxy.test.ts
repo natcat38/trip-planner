@@ -34,7 +34,7 @@ describe('proxy matcher', () => {
 
   it('leaves the public share route and sign-in unmatched', () => {
     // /shared/[token] is deliberately the one route with no auth gate
-    // (CLAUDE.md) — matching it here would break public share links.
+    // that reads data: matching it here would break public share links.
     expect(isMatched('/shared/some-token')).toBe(false);
     expect(isMatched('/api/auth/signin')).toBe(false);
     expect(isMatched('/')).toBe(false);

@@ -10,7 +10,7 @@
  * nothing needs — the Server Actions live in src/app/trips/[id]/actions.ts and
  * the download route imports this directly.
  *
- * Attachments are never exposed on `/shared/[token]` (CLAUDE.md): the whole
+ * Attachments are never exposed on `/shared/[token]` (ADR-0016): the whole
  * category is documents you would not hand to a stranger with a link.
  * @packageDocumentation
  */

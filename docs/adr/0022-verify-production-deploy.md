@@ -18,8 +18,8 @@ let 14 failed Vercel builds go unnoticed in rpg-build-optimizer (its ADR-0024).
   minutes. It passes once the live SHA is this commit or a later one on `main` (`git merge-base
 --is-ancestor`), because the hook always builds the head of `main`. Otherwise it fails with an
   error pointing at the Vercel build log.
-- A meta tag instead of a version route: CLAUDE.md keeps `/shared/[token]` as the only unauthenticated
-  route, and the commit SHA is already public in this public repo.
+- A meta tag instead of a version route: `/shared/[token]` stays the only unauthenticated route that
+  reads data, and the commit SHA is already public in this public repo.
 - No new secret. Polling the Vercel API would need a `VERCEL_TOKEN` here too.
 
 ## Consequences

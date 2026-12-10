@@ -15,9 +15,9 @@ decisions worth recording are the ones about where data lives and who can see it
 plan is less useful than one that shows it.
 
 The risk is that the *next* field added to `Day` inherits this silently, so the schema carries a
-comment at the column saying so. CLAUDE.md's rule stands: anything reachable from that route is
-world-readable, and the check belongs at the schema and `src/server/sharing.ts`, not at the
-component layer.
+comment at the column saying so, and `src/server/sharing.test.ts` fails when the public payload
+gains a key outside its allowlist. Anything reachable from that route is world-readable, and the
+check belongs at the schema and `src/server/sharing.ts`, not at the component layer.
 
 ### 2. Votes are keyed by email and are not published
 `ActivityVote` uses `voterEmail` rather than a `User` foreign key, for the same reason as

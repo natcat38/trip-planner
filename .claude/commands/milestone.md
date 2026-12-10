@@ -25,9 +25,10 @@ Run the milestone loop for the trip-planner repo.
    - Write or update tests alongside the code, not as an afterthought.
 
 4. VERIFY
-   - Run the test suite and linter (npm run test, npm run lint, npx tsc --noEmit).
-   - For any schema change, generate/run the Prisma migration and confirm it applies
-     cleanly against the local docker-compose Postgres.
+   - Run `npm run verify` (the CI checks that need no database or browser; the pre-push
+     hook runs it too).
+   - With the database up (docker compose up -d db), run `npm run test`; for UI or
+     server-action changes, run `npm run test:e2e` as well.
    - Diff the result against the plan from step 2 and note any drift.
 
 5. CLOSE THE LOOP

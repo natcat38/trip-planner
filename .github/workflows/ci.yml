@@ -47,7 +47,11 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: node scripts/gen-file-map.mjs --check
+      - run: npm run docs:check
+      - run: npm run node-types:check
       - run: npx prisma migrate deploy
+      - name: prisma/schema.prisma matches the migrations
+        run: npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
       - run: npm run test:coverage
       - run: npx playwright install --only-shell chromium
       - run: npm run test:e2e

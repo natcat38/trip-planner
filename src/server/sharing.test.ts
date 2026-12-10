@@ -387,6 +387,67 @@ describe('getSharedTrip', () => {
   });
 });
 
+// getSharedTrip returns whole rows to anyone holding a share link, so a new
+// column is published the moment it exists (ADR-0014). Add a name here only
+// after deciding it may be world-readable; otherwise strip it in sharing.ts.
+describe('public share payload', () => {
+  // A row carrying every column the schema has for a model.
+  const fullRow = (columns: object) =>
+    Object.fromEntries(Object.keys(columns).map((name) => [name, name]));
+  const keys = (row: object) => Object.keys(row).sort();
+
+  it('publishes only allowlisted Trip, Day and Activity keys', async () => {
+    vi.mocked(db.trip.findUnique).mockResolvedValue(
+      fullRow(Prisma.TripScalarFieldEnum) as never,
+    );
+    vi.mocked(db.day.findMany).mockResolvedValue([
+      {
+        ...fullRow(Prisma.DayScalarFieldEnum),
+        activities: [fullRow(Prisma.ActivityScalarFieldEnum)],
+      },
+    ] as never);
+
+    const { trip, days } = await getSharedTrip('abc123');
+
+    expect(keys(trip)).toEqual([
+      'baseCurrency',
+      'budgetMinor',
+      'destinations',
+      'endDate',
+      'id',
+      'name',
+      'startDate',
+      'updatedAt',
+    ]);
+    expect(keys(days[0]!)).toEqual([
+      'activities',
+      'date',
+      'id',
+      'notes',
+      'tripId',
+      'updatedAt',
+    ]);
+    expect(keys(days[0]!.activities[0]!)).toEqual([
+      'category',
+      'costCurrency',
+      'costMinor',
+      'dayId',
+      'endTime',
+      'id',
+      'lat',
+      'lng',
+      'notes',
+      'pinColor',
+      'placeId',
+      'placeName',
+      'sortOrder',
+      'startTime',
+      'title',
+      'updatedAt',
+    ]);
+  });
+});
+
 describe('getSharedBudgetSummary', () => {
   it('delegates to summarizeBudget for a valid token', async () => {
     vi.mocked(db.trip.findUnique).mockResolvedValue(sharedTrip as never);
