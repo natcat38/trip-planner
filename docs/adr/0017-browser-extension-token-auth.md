@@ -74,6 +74,7 @@ cannot be used to enumerate trip ids.
 `src/server/aiSettings.ts`, and here the stakes are higher: these functions take **`userId` as an
 argument**. Published as Server Actions — which `'use server'` does to every export — any caller
 could name whichever user they liked and act as them.
+`src/server/useServer.directive.test.ts` fails if any of that happens.
 
 ### 5. Saved pages upsert on their URL
 `Place` already has `@@unique([tripId, source, sourceId])`. The extension writes `source:

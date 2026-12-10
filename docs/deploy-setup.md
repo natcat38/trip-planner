@@ -35,9 +35,10 @@ agent session should do on your behalf).
 5. In Project Settings → Environment Variables, set every runtime var the app needs (same names
    as `.env.example`): `DATABASE_URL` (the Neon string from step 1), `AUTH_SECRET`,
    `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `MAPBOX_TOKEN`,
-   `NEXT_PUBLIC_MAPBOX_TOKEN`, `EXCHANGE_RATE_API_KEY`. These are what the deployed app reads at
-   runtime — separate from the GitHub secrets in step 3 below, which only the Actions pipeline
-   itself uses.
+   `NEXT_PUBLIC_MAPBOX_TOKEN`, `EXCHANGE_RATE_API_KEY`, `ENCRYPTION_KEY` (encrypts users' AI
+   keys; the command that generates one is in `.env.example`). These are what the deployed app
+   reads at runtime — separate from the GitHub secrets in step 3 below, which only the Actions
+   pipeline itself uses.
 
 ## 3. GitHub repo secrets
 
@@ -55,9 +56,8 @@ dashboard for the resulting deployment.
 
 ## 5. Account-side notes
 
-- `ENCRYPTION_KEY` is set in Vercel (2026-08-20) and both OAuth client secrets have been
-  rotated (2026-08-24). If `ENCRYPTION_KEY` is ever rotated again, every stored user AI key
-  is invalidated and users must re-enter theirs.
+- Rotating `ENCRYPTION_KEY` invalidates every stored user AI key, so users must re-enter
+  theirs.
 - The unauthenticated UX flows can be run against production with
   `npm run test:e2e:prod` (see `e2e/ux-smoke.spec.ts`); authenticated flows still have no
   automated production coverage, because production sign-in requires real OAuth.

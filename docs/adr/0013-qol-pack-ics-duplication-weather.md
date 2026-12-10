@@ -55,7 +55,7 @@ deleted.
 function already exposes: public trip fields, days, and activities. It cannot copy the saved-places
 tray, expenses, or collaborators, because they never reach it. Re-querying the trip directly would
 work today and drift tomorrow — the boundary is defined and tested in exactly one place
-(CLAUDE.md's public-share rule), and this feature consumes it rather than restating it.
+(`src/server/sharing.ts`), and this feature consumes it rather than restating it.
 
 ### 4. Weather degrades to last year's actuals, clearly labelled
 Dates inside the forecast window get a real forecast. Dates beyond it get the **same calendar dates

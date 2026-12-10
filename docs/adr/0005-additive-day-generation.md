@@ -13,6 +13,7 @@ delete any activities a user had already entered on those days.
 `ensureDaysForTrip(tripId)` only **adds** `Day` rows missing from `[startDate, endDate]`; it
 never deletes existing ones, even if the trip's dates later shrink. It's idempotent and safe
 to call on every itinerary page load (used this way in `src/app/trips/[id]/page.tsx`).
+`src/server/itinerary.db.test.ts` fails if shortening a trip removes a day or its activities.
 
 ## Consequences
 - No data loss: shrinking a trip's date range leaves any already-populated days (and their

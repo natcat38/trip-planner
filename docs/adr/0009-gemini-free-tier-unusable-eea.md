@@ -1,6 +1,7 @@
 # ADR-0009: Gemini's free tier is unusable for this app; a BYOK AI layer defaults to OpenRouter
 
-**Status:** Accepted (2026-08-20)
+**Status:** Accepted (2026-08-20). The OpenRouter default in decision 2 was reversed by
+[ADR-0011](0011-byok-ai-groq-default.md): Groq is the default, OpenRouter second.
 
 ## Context
 The $0/month constraint (ADR-0001) pushes any future AI layer toward free tiers. Google's Gemini
