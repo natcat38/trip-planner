@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
 // `'use server'` turns every export of a module into a Server Action, and Next
@@ -37,6 +38,41 @@ function exportedFunctions(source: string) {
   return out;
 }
 
+// Names of exports that accept a `userId` argument. A Server Action is a public
+// endpoint, so such a parameter lets the caller choose whose data to act on
+// (ADR-0017). Re-exports are reported too: their parameters cannot be seen here.
+function userIdExports(file: string): string[] {
+  const source = ts.createSourceFile(
+    file,
+    readFileSync(join(dir, file), 'utf8'),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  // Looks through wrappers such as cache(async (userId) => ...).
+  const takesUserId = (node: ts.Node): boolean =>
+    ts.isFunctionLike(node)
+      ? node.parameters.some((p) => /\buserId\b/.test(p.getText(source)))
+      : ts.isCallExpression(node) && node.arguments.some(takesUserId);
+  return source.statements.flatMap((statement) => {
+    if (ts.isExportDeclaration(statement)) {
+      return statement.isTypeOnly ? [] : [statement.getText(source)];
+    }
+    const exported =
+      ts.canHaveModifiers(statement) &&
+      ts
+        .getModifiers(statement)
+        ?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword);
+    if (!exported) return [];
+    if (ts.isFunctionDeclaration(statement) && takesUserId(statement)) {
+      return [statement.name?.text ?? 'default'];
+    }
+    if (!ts.isVariableStatement(statement)) return [];
+    return statement.declarationList.declarations
+      .filter((d) => d.initializer && takesUserId(d.initializer))
+      .map((d) => d.name.getText(source));
+  });
+}
+
 // A gate is a require* check, or a session-identity lookup that throws when
 // signed out (currentUserId, currentUserEmail, currentUserIdentity).
 const GATE = /\b(?:require|currentUser)\w*\(/;
@@ -54,7 +90,22 @@ describe("'use server' modules under src/server", () => {
     ]);
   });
 
+  // extensionApi takes a userId, extensionToken resolves one from a bearer
+  // token (ADR-0017) and attachments returns raw file bytes (ADR-0016).
+  // aiSettings has its own test beside this one.
+  it.each(['attachments.ts', 'extensionApi.ts', 'extensionToken.ts'])(
+    "%s is not a 'use server' module",
+    (file) => {
+      expect(files).toContain(file);
+      expect(useServerFiles).not.toContain(file);
+    },
+  );
+
   for (const file of useServerFiles) {
+    it(`${file}: no export takes a userId`, () => {
+      expect(userIdExports(file)).toEqual([]);
+    });
+
     it(`${file}: every exported function runs a require* gate`, () => {
       const source = readFileSync(join(dir, file), 'utf8');
       const ungated = exportedFunctions(source)

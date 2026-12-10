@@ -10,6 +10,7 @@ import {
   updateActivity,
   updateDayNotes,
 } from './itinerary';
+import { updateTrip } from './trips';
 
 // Real Postgres, only next-auth's session lookup stubbed — same rationale as trips.db.test.ts.
 vi.mock('../auth', () => ({ auth: vi.fn() }));
@@ -59,6 +60,31 @@ describe('itinerary against a real database', () => {
     expect(daysAgain.map((d) => d.id).sort()).toEqual(
       days.map((d) => d.id).sort(),
     );
+  });
+
+  // ADR-0005: day generation only adds. Day cascades to Activity, so removing
+  // the days outside a shorter range would destroy entered plans.
+  it('keeps days and their activities when the trip dates shrink', async () => {
+    const days = await ensureDaysForTrip(tripId);
+    await createActivity(tripId, days[2]!.id, {
+      title: 'Last night',
+      category: 'Food',
+    });
+    const trip = await db.trip.findUniqueOrThrow({ where: { id: tripId } });
+
+    await updateTrip(tripId, {
+      name: trip.name,
+      destinations: trip.destinations,
+      startDate: trip.startDate,
+      endDate: trip.startDate,
+      baseCurrency: trip.baseCurrency,
+      budgetAmount: 0,
+      updatedAt: trip.updatedAt,
+    });
+
+    const after = await ensureDaysForTrip(tripId);
+    expect(after.map((d) => d.id)).toEqual(days.map((d) => d.id));
+    expect(after[2]!.activities.map((a) => a.title)).toEqual(['Last night']);
   });
 
   it('assigns increasing real sortOrder values and reorders on move', async () => {

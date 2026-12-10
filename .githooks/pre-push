@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the CI checks that need no database or browser, so they fail here instead
+# of after a round-trip. CI still runs the database and end-to-end tests.
+
+# Deleting a remote branch pushes no code: nothing to check.
+zero=0000000000000000000000000000000000000000
+while read -r _ local_sha _ _; do
+  [ "$local_sha" = "$zero" ] || run=1
+done
+[ -n "$run" ] || exit 0
+
+npm run verify
