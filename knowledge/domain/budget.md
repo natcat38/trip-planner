@@ -12,7 +12,7 @@ timestamp: 2026-12-10T00:00:00Z
 ⚠️ **Money is integer minor units + an explicit currency, never floats.** JPY has 0 decimals,
 EUR has 2; `minorUnitExponent()` supplies the exponent per currency.
 
-Roll-up over all costed [activities](/domain/itinerary.md) and `Expense` rows:
+Roll-up over all costed activities and `Expense` rows:
 
 ```
 spentBase = Σ convert(costMinor, costCurrency → baseCurrency)
