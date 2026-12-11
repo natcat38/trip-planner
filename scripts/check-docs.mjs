@@ -6,7 +6,7 @@
  *   - backticked paths: `src/proxy.ts`, `knowledge/index.md`, `docs/adr/0003`
  *   - backticked helper and field names: `requireTripAccess(tripId)`, `updatedAt`
  *   - `function name(` declarations inside code fences
- *   - relative markdown links and `@file` imports (memory/MEMORY.md too)
+ *   - relative markdown links and `@file` imports
  *
  * Not checked: routes (`/trips`), npm packages (`@scope/name`), env var names.
  *
@@ -130,8 +130,7 @@ for (const doc of DOCS) {
   }
 }
 
-const linked = [...DOCS, 'memory/MEMORY.md'];
-for (const doc of linked) {
+for (const doc of DOCS) {
   const text = read(doc);
   const targets = [
     ...text.matchAll(/\]\(([^)\s]+)\)/g),
@@ -150,4 +149,4 @@ if (errors.length) {
   for (const error of errors) console.error(`  ${error}`);
   process.exit(1);
 }
-console.log(`docs check: ${linked.length} files OK`);
+console.log(`docs check: ${DOCS.length} files OK`);

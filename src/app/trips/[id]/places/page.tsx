@@ -36,7 +36,7 @@ import { ExternalLink } from '@/components/ExternalLink';
 import { PAGE_SHELL } from '@/components/pageShell';
 
 // Vercel Hobby's 10s default is a real risk given observed Overpass 504s and
-// retries (see knowledge/integrations/research-sources.md).
+// retries (see git show 34d031c:knowledge/integrations/research-sources.md).
 export const maxDuration = 60;
 
 const SEARCH_RADIUS_M = 1500;

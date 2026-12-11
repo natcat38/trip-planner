@@ -15,7 +15,7 @@ current value differs (stale write → error telling the user to reload).
 ## Consequences
 - Extends the Tech Scope §2.1 schema and every mutation in Tasks 4–6.
 - Small per-write cost now; zero retrofit when Phase 2 co-editing arrives.
-- **2026-08-11:** `TripCollaborator` (Phase 2 sharing, [Sharing](../../knowledge/domain/sharing.md))
+- **2026-08-11:** `TripCollaborator` (Phase 2 sharing, `git show 34d031c:knowledge/domain/sharing.md`)
   also carries `updatedAt` per this rule, even though its mutations are create/status-transition/
   delete rather than field-level edits — no client-supplied stale-write check is wired up for it,
   the column exists for schema consistency.
